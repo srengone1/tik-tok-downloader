@@ -1,0 +1,40 @@
+Generate a complete Next.js project for a Video Downloader that supports direct downloads from TikTok, Facebook, and Instagram (public videos only). The project should be ready to run locally and deploy to Vercel. Requirements:
+
+1. Frontend (pages/index.tsx):
+   - Input box for users to paste a video URL (TikTok/Facebook/Instagram).
+   - A button labeled "Get Download Link".
+   - When clicked, call a Next.js API route to fetch the direct video link.
+   - Display a "Download Video" button after the API returns the link.
+   - Use TailwindCSS for styling (clean, modern, responsive).
+   - Show loading state while fetching and error messages if extraction fails.
+
+2. API Route (pages/api/direct.ts):
+   - Accept POST requests with JSON { url: "video_url" }.
+   - Detect platform automatically based on URL:
+       - TikTok: contains "tiktok.com"
+       - Facebook: contains "facebook.com"
+       - Instagram: contains "instagram.com"
+   - Extract direct video link:
+       - TikTok: use https://www.tikwm.com/api/?url=<video_url> → return JSON { downloadUrl: "..." }
+       - Facebook: fetch page HTML, extract "playable_url" for public videos → return { downloadUrl: "..." }
+       - Instagram Reels: fetch page HTML, extract direct mp4 link from JSON data → return { downloadUrl: "..." }
+   - Return error { error: "Cannot extract video" } if URL is invalid, private, or unsupported.
+   - Handle CORS and set proper User-Agent headers.
+
+3. Direct Download Button:
+   - Render `<a href={downloadUrl} download target="_blank">Download Video</a>`
+   - Style with Tailwind (green button, hover effect)
+   - Clicking downloads the video in browser directly
+
+4. Project Setup:
+   - Use TypeScript for Next.js project
+   - Include `package.json`, `tsconfig.json`, `next.config.js`
+   - Make it compatible with Vercel serverless deployment (no yt-dlp or ffmpeg required)
+   - README instructions: 
+       - Run locally: `npm install`, `npm run dev`
+       - Deploy to Vercel: `vercel login`, `vercel deploy`
+
+5. Optional Enhancements:
+   - Validate URL format before calling API
+   - Support multiple platforms with a single API route
+   - Show proper error messages for unsupported platforms or private videos
